@@ -1,191 +1,363 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hunter Profile | MHGU</title>
+<title>Hunter License | MHGU</title>
 
 <style>
+:root {
+    --bg: #101713;
+    --panel: #1b2720;
+    --panel-light: #25342a;
+    --gold: #c5a45e;
+    --gold-light: #e2c982;
+    --text: #e8e5d9;
+    --muted: #a5aa9d;
+    --border: #46513d;
+}
+
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  margin: 0;
-  padding: 24px 15px;
-  background: #171a17;
-  color: #eee9d9;
-  font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
 
 .container {
-  max-width: 440px;
-  margin: auto;
+    width: 92%;
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 0 40px;
 }
 
-.header {
-  text-align: center;
-  padding: 25px 10px;
-  border-bottom: 1px solid #665b3e;
+header {
+    text-align: center;
+    padding: 25px 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 25px;
 }
 
-.emblem {
-  font-size: 35px;
-  color: #c9a65b;
+.logo {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 5px;
 }
 
-.header h1 {
-  font-size: 23px;
-  letter-spacing: 3px;
-  margin: 12px 0 5px;
+header h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin: 8px 0;
 }
 
-.subtitle {
-  color: #b7aa8a;
-  font-size: 12px;
-  letter-spacing: 2px;
+header p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
 }
 
-.profile {
-  margin-top: 22px;
-  padding: 20px;
-  background: #252a24;
-  border: 1px solid #665b3e;
-  border-radius: 8px;
-}
-
-.photo {
-  width: 120px;
-  height: 120px;
-  margin: auto;
-  border: 2px solid #c9a65b;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #393d33;
-}
-
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.name {
-  text-align: center;
-  font-size: 25px;
-  margin: 17px 0 5px;
-}
-
-.rank {
-  text-align: center;
-  color: #c9a65b;
-  font-size: 13px;
-  letter-spacing: 2px;
+.section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
 }
 
 .section-title {
-  color: #c9a65b;
-  font-size: 12px;
-  letter-spacing: 2px;
-  border-bottom: 1px solid #665b3e;
-  padding-bottom: 10px;
-  margin: 22px 0 15px;
+    color: var(--gold-light);
+    font-size: 17px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
 }
 
-.info {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 0;
-  border-bottom: 1px solid #3d4239;
-  font-size: 14px;
+.profile {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 22px;
+    align-items: center;
 }
 
-.info span:first-child {
-  color: #aaa58f;
+.photo-slot {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--panel-light);
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 10px;
 }
 
-.info span:last-child {
-  text-align: right;
-  font-weight: bold;
+.photo-slot.character {
+    aspect-ratio: 16 / 10;
+    max-width: 100%;
 }
 
-.footer {
-  text-align: center;
-  color: #827c68;
-  font-size: 11px;
-  padding: 25px 5px;
+.info p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+.info strong {
+    color: var(--gold-light);
+    display: inline-block;
+    min-width: 105px;
+}
+
+.hunter-id {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.weapon-grid,
+.armor-grid,
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.item {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 15px;
+}
+
+.item h3 {
+    color: var(--gold-light);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.armor-photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 12px;
+    background: #17221b;
+    border: 1px dashed var(--gold);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.social-link {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .profile {
+        grid-template-columns: 105px 1fr;
+        gap: 13px;
+    }
+
+    .info strong {
+        min-width: 85px;
+    }
+
+    .info p {
+        font-size: 12px;
+    }
+
+    .weapon-grid,
+    .armor-grid,
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 15px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-  <header class="header">
-    <div class="emblem">✦</div>
-    <h1>HUNTER GUILD</h1>
-    <div class="subtitle">GENERATIONS ULTIMATE</div>
-  </header>
+    <header>
+        <div class="logo">HUNTER GUILD</div>
+        <h1>HUNTER LICENSE</h1>
+        <p>MONSTER HUNTER GENERATIONS ULTIMATE</p>
+    </header>
 
-  <main class="profile">
+    <!-- PLAYER PROFILE -->
+    <section class="section">
+        <h2 class="section-title">01 / PLAYER PROFILE</h2>
 
-    <div class="photo">
-      <img src="hunter-photo.jpg"
-           alt="Hunter Character"
-           onerror="this.style.display='none'">
-    </div>
+        <div class="profile">
+            <div class="photo-slot">
+                PLAYER PHOTO<br>
+                (ADD LATER)
+            </div>
 
-    <h2 class="name">YOUR HUNTER NAME</h2>
-    <div class="rank">HUNTER RANK : HR 00</div>
+            <div class="info">
+                <div class="hunter-id">LICENSE NO. MHGU-0001</div>
+                <p><strong>Name</strong> Potato</p>
+                <p><strong>Guild</strong> Subang</p>
+                <p><strong>Hunter Rank</strong> HR 6</p>
+                <p><strong>Game</strong> MHGU</p>
+            </div>
+        </div>
+    </section>
 
-    <div class="section-title">
-      HUNTER INFORMATION
-    </div>
+    <!-- HUNTER CHARACTER -->
+    <section class="section">
+        <h2 class="section-title">02 / HUNTER CHARACTER</h2>
 
-    <div class="info">
-      <span>Hunter Name</span>
-      <span>YOUR NAME</span>
-    </div>
+        <div class="photo-slot character">
+            HUNTER CHARACTER PHOTO<br>
+            (ADD LATER)
+        </div>
 
-    <div class="info">
-      <span>Guild</span>
-      <span>YOUR GUILD</span>
-    </div>
+        <div class="info" style="margin-top:15px;">
+            <p><strong>Hunter Name</strong> Potato</p>
+            <p><strong>Village</strong> Subang</p>
+            <p><strong>Hunter Rank</strong> HR 6</p>
+            <p><strong>Hunting Style</strong> -</p>
+        </div>
+    </section>
 
-    <div class="info">
-      <span>Game</span>
-      <span>MHGU</span>
-    </div>
+    <!-- WEAPON USE -->
+    <section class="section">
+        <h2 class="section-title">03 / WEAPON USE</h2>
 
-    <div class="info">
-      <span>Hunter Rank</span>
-      <span>HR 00</span>
-    </div>
+        <div class="weapon-grid">
+            <div class="item">
+                <h3>Favorite Weapon</h3>
+                <p>Belum diisi</p>
+            </div>
 
-    <div class="section-title">
-      HUNTING RECORD
-    </div>
+            <div class="item">
+                <h3>Weapon Type</h3>
+                <p>Belum diisi</p>
+            </div>
+        </div>
+    </section>
 
-    <div class="info">
-      <span>Favorite Weapon</span>
-      <span>YOUR WEAPON</span>
-    </div>
+    <!-- BLADE MASTER -->
+    <section class="section">
+        <h2 class="section-title">04 / BLADE MASTER SET</h2>
 
-    <div class="info">
-      <span>Hunting Style</span>
-      <span>YOUR STYLE</span>
-    </div>
+        <div class="armor-grid">
+            <div class="item">
+                <div class="armor-photo">ARMOR PHOTO</div>
+                <h3>Armor Information</h3>
+                <p>Head: -</p>
+                <p>Chest: -</p>
+                <p>Arms: -</p>
+                <p>Waist: -</p>
+                <p>Legs: -</p>
+            </div>
 
-  </main>
+            <div class="item">
+                <h3>Active Skills</h3>
+                <p>Skill 01: -</p>
+                <p>Skill 02: -</p>
+                <p>Skill 03: -</p>
+                <p>Skill 04: -</p>
+                <p>Skill 05: -</p>
+            </div>
+        </div>
+    </section>
 
-  <footer class="footer">
-    MONSTER HUNTER GENERATIONS ULTIMATE
-    <br><br>
-    HUNTER GUILD ARCHIVE
-  </footer>
+    <!-- GUNNER -->
+    <section class="section">
+        <h2 class="section-title">05 / GUNNER SET</h2>
+
+        <div class="armor-grid">
+            <div class="item">
+                <div class="armor-photo">ARMOR PHOTO</div>
+                <h3>Armor Information</h3>
+                <p>Head: -</p>
+                <p>Chest: -</p>
+                <p>Arms: -</p>
+                <p>Waist: -</p>
+                <p>Legs: -</p>
+            </div>
+
+            <div class="item">
+                <h3>Active Skills</h3>
+                <p>Skill 01: -</p>
+                <p>Skill 02: -</p>
+                <p>Skill 03: -</p>
+                <p>Skill 04: -</p>
+                <p>Skill 05: -</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL MEDIA -->
+    <section class="section">
+        <h2 class="section-title">06 / SOCIAL MEDIA</h2>
+
+        <div class="social-grid">
+            <a class="social-link" href="#">Instagram: -</a>
+            <a class="social-link" href="#">YouTube: -</a>
+            <a class="social-link" href="#">TikTok: -</a>
+            <a class="social-link" href="#">Other: -</a>
+        </div>
+    </section>
+
+    <footer>
+        HUNTER GUILD RECORDS · MHGU
+    </footer>
 
 </div>
+
 </body>
 </html>
